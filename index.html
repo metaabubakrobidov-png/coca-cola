@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCA-COLA — Real Magic. Real Taste.</title>
+  <meta name="description" content="Official Coca-Cola Premium Brand Experience — Real Magic. Real Taste." />
+
+  <!-- Google Fonts: Inter & Playfair Display for Editorial Accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            coke: {
+              red: '#F40009',
+              crimson: '#C80007',
+              dark: '#0A0A0C',
+              card: '#131317',
+              light: '#F8F8FA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. GLOBAL THEME VARIABLES & BASE RESET
+       ========================================================================== */
+    :root {
+      --coke-red: #F40009;
+      --coke-glow: rgba(244, 0, 9, 0.35);
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F40009;
+      border-radius: 9999px;
+    }
+
+    /* ==========================================================================
+       2. GLASSMORPHISM & SIGNATURE SHADOWS
+       ========================================================================== */
+    .glass-nav {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .coke-red-glow {
+      box-shadow: 0 20px 60px -15px rgba(244, 0, 9, 0.45);
+    }
+
+    .coke-card-hover {
+      transition: transform 0.45s var(--transition-smooth), box-shadow 0.45s var(--transition-smooth), border-color 0.3s ease;
+    }
+    .coke-card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px -16px rgba(244, 0, 9, 0.28);
+    }
+
+    /* ==========================================================================
+       3. HERO 3D CAN ANIMATION, AURA PULSE & EFFERVESCENT BUBBLES
+       ========================================================================== */
+    .hero-stage {
+      perspective: 1200px;
+    }
+
+    .hero-can-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      animation: floatCan 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCan {
+      0%, 100% {
+        transform: translateY(0px) rotateZ(-4deg);
+      }
+      50% {
+        transform: translateY(-16px) rotateZ(3deg);
+      }
+    }
+
+    .hero-aura {
+      animation: pulseAura 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.95;
+      }
+    }
+
+    .ambient-orb {
+      animation: driftOrb 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.1); }
+    }
+
+    /* Rising Carbonation Bubbles */
+    .bubble {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.15));
+      pointer-events: none;
+      animation: riseBubble linear infinite;
+    }
+
+    @keyframes riseBubble {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-480px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       4. SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--transition-smooth), transform 0.75s var(--transition-smooth);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. BUTTON SHIMMER EFFECT
+       ========================================================================== */
+    .btn-coke {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-coke::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+    .btn-coke:hover::after {
+      left: 140%;
+    }
+    .btn-coke:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(244, 0, 9, 0.55);
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .modal-panel {
+      transition: transform 0.32s var(--transition-smooth), opacity 0.28s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-coke-light text-zinc-900 dark:bg-coke-dark dark:text-white transition-colors duration-300 selection:bg-coke-red selection:text-white">
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav bg-white/85 dark:bg-coke-dark/85 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Coca-Cola Authentic Script Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="Coca-Cola Home">
+          <div class="w-11 h-11 rounded-full bg-coke-red flex items-center justify-center shadow-lg shadow-coke-red/30 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 120 44" class="w-9 h-auto fill-white" aria-hidden="true">
+              <text x="50%" y="30" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="25" letter-spacing="-0.5">Coca-Cola</text>
+            </svg>
+          </div>
+          <span class="font-extrabold tracking-widest text-lg uppercase hidden sm:inline-block">COCA-COLA</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold" aria-label="Primary Navigation">
+          <a href="#home" data-i18n="nav_home" class="nav-link hover:text-coke-red transition-colors py-2">Bosh sahifa</a>
+          <a href="#products" data-i18n="nav_products" class="nav-link hover:text-coke-red transition-colors py-2">Mahsulotlar</a>
+          <a href="#history" data-i18n="nav_about" class="nav-link hover:text-coke-red transition-colors py-2">Biz haqimizda</a>
+          <a href="#gallery" data-i18n="nav_gallery" class="nav-link hover:text-coke-red transition-colors py-2">Galereya</a>
+          <a href="#news" data-i18n="nav_news" class="nav-link hover:text-coke-red transition-colors py-2">Yangiliklar</a>
+          <a href="#contact" data-i18n="nav_contact" class="nav-link hover:text-coke-red transition-colors py-2">Aloqa</a>
+        </nav>
+
+        <!-- Controls: Language Switcher (UZ/RU/EN), Theme Toggle & Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Switcher -->
+          <div class="flex items-center bg-zinc-100 dark:bg-zinc-900 p-1 rounded-full border border-zinc-200 dark:border-zinc-800" role="group" aria-label="Language selector">
+            <button type="button" data-lang="uz" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">UZ</button>
+            <button type="button" data-lang="ru" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">RU</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode" class="w-10 h-10 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-coke-red transition-colors">
+            <!-- Sun Icon (shown in Dark mode) -->
+            <svg id="sunIcon" class="w-5 h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light mode) -->
+            <svg id="moonIcon" class="w-5 h-5 text-zinc-800 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center bg-coke-red text-white shadow-md">
+            <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-coke-dark border-b border-zinc-200 dark:border-zinc-800 px-6 py-5 space-y-3">
+      <a href="#home" data-i18n="nav_home" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Bosh sahifa</a>
+      <a href="#products" data-i18n="nav_products" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Mahsulotlar</a>
+      <a href="#history" data-i18n="nav_about" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Biz haqimizda</a>
+      <a href="#gallery" data-i18n="nav_gallery" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Galereya</a>
+      <a href="#news" data-i18n="nav_news" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Yangiliklar</a>
+      <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block py-2.5 text-base font-semibold hover:text-coke-red">Aloqa</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION — REAL MAGIC. REAL TASTE.
+         ====================================================================== -->
+    <section id="home" class="relative min-h-screen pt-28 pb-20 flex items-center overflow-hidden">
+      <!-- Ambient Background Glows -->
+      <div class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-coke-red/15 blur-3xl pointer-events-none"></div>
+      <div class="ambient-orb absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-coke-red/20 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Brand Emblem, Headline & CTAs -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-7">
+            <!-- Signature Coca-Cola Script Emblem Pill -->
+            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-coke-red/10 border border-coke-red/30 text-coke-red">
+              <span class="w-2.5 h-2.5 rounded-full bg-coke-red animate-ping"></span>
+              <span data-i18n="hero_badge" class="text-xs sm:text-sm font-bold tracking-widest uppercase">THE COCA-COLA COMPANY • SINCE 1886</span>
+            </div>
+
+            <!-- Large Calligraphic Coca-Cola Signature -->
+            <div class="flex justify-center lg:justify-start">
+              <svg viewBox="0 0 360 95" class="w-64 sm:w-80 h-auto" aria-label="Coca-Cola Signature Logo">
+                <defs>
+                  <linearGradient id="cokeSignatureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF1E27" />
+                    <stop offset="50%" stop-color="#F40009" />
+                    <stop offset="100%" stop-color="#B80006" />
+                  </linearGradient>
+                </defs>
+                <text x="0" y="72" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="74" fill="url(#cokeSignatureGrad)" letter-spacing="-1.5">Coca-Cola</text>
+              </svg>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05]">
+              REAL MAGIC.<br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-coke-red via-red-500 to-rose-600">REAL TASTE.</span>
+            </h1>
+
+            <!-- Localized Subtitle -->
+            <p data-i18n="hero_subtitle" class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Har bir lahzada haqiqiy Coca-Cola ta'mini his eting.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#products" data-i18n="hero_cta_products" class="btn-coke w-full sm:w-auto px-8 py-4 rounded-full bg-coke-red text-white font-bold text-base shadow-xl shadow-coke-red/30 text-center">
+                Mahsulotlarni ko‘rish
+              </a>
+              <a href="#history" data-i18n="hero_cta_about" class="w-full sm:w-auto px-8 py-4 rounded-full border-2 border-zinc-300 dark:border-zinc-700 hover:border-coke-red dark:hover:border-coke-red font-bold text-base transition-colors text-center">
+                Biz haqimizda
+              </a>
+            </div>
+
+            <!-- Brand Key Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-200 dark:border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-coke-red">200+</div>
+                <div data-i18n="stat_countries" class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Davlatlar</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black">1886</div>
+                <div data-i18n="stat_founded" class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Tashkil topgan yil</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-coke-red">2.2B+</div>
+                <div data-i18n="stat_servings" class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Kunlik porsiyalar</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Coca-Cola Can with Crimson Aura & Carbonation Bubbles -->
+          <div class="lg:col-span-5 flex items-center justify-center relative hero-stage py-8" id="heroStage">
+            <!-- Crimson Radial Aura -->
+            <div class="hero-aura absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-coke-red/45 via-red-600/25 to-transparent blur-3xl pointer-events-none"></div>
+
+            <!-- Floating Bubbles Container -->
+            <div id="heroBubbles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+            <!-- Interactive 3D Tilting Studio Render -->
+            <div id="heroCanWrapper" class="hero-can-wrapper relative z-10 cursor-pointer select-none" title="Move cursor to interact in 3D">
+              <div id="heroCanRender" class="w-64 sm:w-80 drop-shadow-[0_35px_45px_rgba(244,0,9,0.45)]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRODUCTS CATALOG SECTION (10 UNIQUE PRODUCTS + SEARCH + FILTER)
+         ====================================================================== -->
+    <section id="products" class="py-24 bg-white dark:bg-zinc-950/70 border-y border-zinc-200/80 dark:border-zinc-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-12 reveal">
+          <span data-i18n="products_kicker" class="inline-block px-4 py-1.5 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold tracking-widest uppercase">
+            PREMIUM PORTFOLIO
+          </span>
+          <h2 data-i18n="products_title" class="text-3xl sm:text-5xl font-black tracking-tight">
+            Bizning Mahsulotlarimiz
+          </h2>
+          <p data-i18n="products_subtitle" class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg">
+            Har bir did va kayfiyat uchun yaratilgan afsonaviy ichimliklar to‘plami.
+          </p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 reveal">
+          <!-- Search Bar -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-5 h-5 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input
+              id="productSearch"
+              type="search"
+              data-i18n-placeholder="search_placeholder"
+              placeholder="Mahsulot nomini qidiring..."
+              class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-zinc-100 dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 focus:border-coke-red focus:outline-none text-sm transition-colors"
+            />
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="categoryFilters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Product categories">
+            <button type="button" data-cat="all" data-i18n="cat_all" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-coke-red text-white shadow-md">Barchasi</button>
+            <button type="button" data-cat="cola" data-i18n="cat_cola" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-zinc-100 dark:bg-coke-card hover:border-coke-red border border-transparent">Coca-Cola</button>
+            <button type="button" data-cat="zero" data-i18n="cat_zero" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-zinc-100 dark:bg-coke-card hover:border-coke-red border border-transparent">Zero / Light</button>
+            <button type="button" data-cat="fruit" data-i18n="cat_fruit" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-zinc-100 dark:bg-coke-card hover:border-coke-red border border-transparent">Mevali & Sitrus</button>
+            <button type="button" data-cat="mixer" data-i18n="cat_mixer" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-zinc-100 dark:bg-coke-card hover:border-coke-red border border-transparent">Schweppes</button>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <!-- Empty Search State -->
+        <div id="noProductsMsg" class="hidden text-center py-16">
+          <p data-i18n="no_products" class="text-lg font-semibold text-zinc-500 dark:text-zinc-400">
+            So‘rovingiz bo‘yicha mahsulot topilmadi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COCA-COLA HERITAGE & VERIFIED HISTORY TIMELINE
+         ====================================================================== -->
+    <section id="history" class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+          <span data-i18n="history_kicker" class="inline-block px-4 py-1.5 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold tracking-widest uppercase">
+            HERITAGE & LEGACY
+          </span>
+          <h2 data-i18n="history_title" class="text-3xl sm:text-5xl font-black tracking-tight">
+            Coca-Cola Tarixi
+          </h2>
+          <p data-i18n="history_subtitle" class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg">
+            1886-yilda Atlantadagi kichik dorixonadan boshlanib, butun dunyo madaniyatining ajralmas ramziga aylangan yo‘l.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline Container -->
+        <div id="historyTimeline" class="relative space-y-12 before:content-[''] before:absolute before:top-0 before:bottom-0 before:left-6 md:before:left-1/2 before:w-0.5 before:bg-gradient-to-b before:from-coke-red before:via-red-500/50 before:to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADVERTISING CAMPAIGNS SLIDER & INTERACTIVE GALLERY
+         ====================================================================== -->
+    <section id="gallery" class="py-24 bg-white dark:bg-zinc-950/70 border-y border-zinc-200/80 dark:border-zinc-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="space-y-3">
+            <span data-i18n="gallery_kicker" class="inline-block px-4 py-1.5 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold tracking-widest uppercase">
+              CAMPAIGNS & GALLERY
+            </span>
+            <h2 data-i18n="gallery_title" class="text-3xl sm:text-5xl font-black tracking-tight">
+              Reklama va Galereya
+            </h2>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="flex items-center gap-3">
+            <button id="prevSlideBtn" type="button" aria-label="Previous Campaign" class="w-12 h-12 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-coke-red hover:border-coke-red hover:text-white flex items-center justify-center transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button id="nextSlideBtn" type="button" aria-label="Next Campaign" class="w-12 h-12 rounded-full bg-coke-red text-white hover:bg-red-700 flex items-center justify-center shadow-lg shadow-coke-red/30 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Campaign Banner Slider -->
+        <div class="relative rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-2xl mb-12 reveal">
+          <div id="campaignSliderTrack" class="transition-all duration-500"></div>
+          <!-- Pagination Dots -->
+          <div id="sliderDots" class="absolute bottom-5 right-6 flex items-center gap-2 z-20"></div>
+        </div>
+
+        <!-- Interactive Lightbox Gallery Grid -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NEWS & PRESS RELEASES SECTION
+         ====================================================================== -->
+    <section id="news" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-14 reveal">
+          <span data-i18n="news_kicker" class="inline-block px-4 py-1.5 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold tracking-widest uppercase">
+            NEWSROOM & EVENTS
+          </span>
+          <h2 data-i18n="news_title" class="text-3xl sm:text-5xl font-black tracking-tight">
+            So‘nggi Yangiliklar
+          </h2>
+          <p data-i18n="news_subtitle" class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg">
+            Yangi mahsulotlar, global musiqiy kampaniyalar va barqaror rivojlanish loyihalari.
+          </p>
+        </div>
+
+        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION (WITH STRICT VALIDATION & DEMO NOTICE)
+         ====================================================================== -->
+    <section id="contact" class="py-24 bg-white dark:bg-zinc-950/70 border-t border-zinc-200/80 dark:border-zinc-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <span data-i18n="contact_kicker" class="inline-block px-4 py-1.5 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold tracking-widest uppercase">
+              GET IN TOUCH
+            </span>
+            <h2 data-i18n="contact_title" class="text-3xl sm:text-5xl font-black tracking-tight">
+              Biz bilan bog‘laning
+            </h2>
+            <p data-i18n="contact_subtitle" class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Savollaringiz, hamkorlik takliflaringiz yoki fikr-mulohazalaringiz bormi? Bizga xabar qoldiring.
+            </p>
+
+            <!-- Demo Notice Badge -->
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
+              <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v4M12 16h.01"></path>
+              </svg>
+              <p data-i18n="contact_demo_notice" class="text-xs sm:text-sm text-amber-700 dark:text-amber-300 font-medium">
+                Eslatma: Ushbu aloqa formasi faqat frontend demo rejimida ishlaydi va ma'lumotlar tashqi serverga yuborilmaydi.
+              </p>
+            </div>
+
+            <!-- Headquarters Info -->
+            <div class="space-y-4 pt-2 text-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-coke-red/10 text-coke-red flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold">The Coca-Cola Company</div>
+                  <div class="text-zinc-500 dark:text-zinc-400">One Coca-Cola Plaza, Atlanta, GA 30313</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contactForm" novalidate class="p-6 sm:p-10 rounded-3xl bg-zinc-50 dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 shadow-xl space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Name -->
+                <div>
+                  <label for="contactName" data-i18n="form_name_label" class="block text-sm font-bold mb-2">Ismingiz</label>
+                  <input id="contactName" type="text" data-i18n-placeholder="form_name_ph" placeholder="Ismingizni kiriting" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-coke-red focus:outline-none text-sm" />
+                  <p id="errName" class="text-xs text-coke-red font-semibold mt-1.5 hidden"></p>
+                </div>
+
+                <!-- Email -->
+                <div>
+                  <label for="contactEmail" data-i18n="form_email_label" class="block text-sm font-bold mb-2">Email manzil</label>
+                  <input id="contactEmail" type="email" data-i18n-placeholder="form_email_ph" placeholder="example@mail.com" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-coke-red focus:outline-none text-sm" />
+                  <p id="errEmail" class="text-xs text-coke-red font-semibold mt-1.5 hidden"></p>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label for="contactPhone" data-i18n="form_phone_label" class="block text-sm font-bold mb-2">Telefon raqam</label>
+                <input id="contactPhone" type="tel" data-i18n-placeholder="form_phone_ph" placeholder="+998 90 123 45 67" class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-coke-red focus:outline-none text-sm" />
+                <p id="errPhone" class="text-xs text-coke-red font-semibold mt-1.5 hidden"></p>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="contactMessage" data-i18n="form_msg_label" class="block text-sm font-bold mb-2">Xabaringiz</label>
+                <textarea id="contactMessage" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Xabaringizni bu yerga yozing..." class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-coke-red focus:outline-none text-sm resize-none"></textarea>
+                <p id="errMsg" class="text-xs text-coke-red font-semibold mt-1.5 hidden"></p>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" data-i18n="form_submit" class="btn-coke w-full py-4 rounded-full bg-coke-red text-white font-bold text-base shadow-lg shadow-coke-red/30">
+                Xabarni yuborish
+              </button>
+
+              <!-- Form Feedback Banner -->
+              <div id="formFeedback" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-sm font-semibold text-center"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="bg-zinc-950 text-zinc-300 border-t border-zinc-900 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-800/80">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-coke-red flex items-center justify-center">
+              <svg viewBox="0 0 120 44" class="w-9 h-auto fill-white">
+                <text x="50%" y="30" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Coca-Cola</text>
+              </svg>
+            </div>
+            <span class="font-black tracking-widest text-xl text-white">COCA-COLA</span>
+          </div>
+          <p data-i18n="footer_desc" class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Dunyoni tetiklashtirish va har bir lahzada haqiqiy mo‘jiza yaratish — 1886-yildan beri.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 data-i18n="footer_links_title" class="text-xs font-extrabold tracking-widest uppercase text-white">Bo‘limlar</h3>
+          <ul class="grid grid-cols-2 gap-2 text-sm">
+            <li><a href="#home" data-i18n="nav_home" class="hover:text-coke-red transition-colors">Bosh sahifa</a></li>
+            <li><a href="#products" data-i18n="nav_products" class="hover:text-coke-red transition-colors">Mahsulotlar</a></li>
+            <li><a href="#history" data-i18n="nav_about" class="hover:text-coke-red transition-colors">Biz haqimizda</a></li>
+            <li><a href="#gallery" data-i18n="nav_gallery" class="hover:text-coke-red transition-colors">Galereya</a></li>
+            <li><a href="#news" data-i18n="nav_news" class="hover:text-coke-red transition-colors">Yangiliklar</a></li>
+            <li><a href="#contact" data-i18n="nav_contact" class="hover:text-coke-red transition-colors">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 data-i18n="footer_social_title" class="text-xs font-extrabold tracking-widest uppercase text-white">Ijtimoiy tarmoqlar</h3>
+          <div class="flex items-center gap-3">
+            <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full bg-zinc-900 hover:bg-coke-red text-white flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-full bg-zinc-900 hover:bg-coke-red text-white flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+            <a href="#contact" aria-label="X Twitter" class="w-10 h-10 rounded-full bg-zinc-900 hover:bg-coke-red text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-full bg-zinc-900 hover:bg-coke-red text-white flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-2.9h2V9.8c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.9h2.2l-.4 2.9h-1.8v7A10 10 0 0022 12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Privacy Policy -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p data-i18n="footer_copyright">© 2026 The Coca-Cola Company. Barcha huquqlar himoyalangan.</p>
+        <button id="openPrivacyBtn" type="button" data-i18n="footer_privacy" class="hover:text-white underline underline-offset-4 transition-colors">
+          Maxfiylik siyosati
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       UNIVERSAL MODAL OVERLAY (PRODUCT DETAILS, NEWS READER, LIGHTBOX, PRIVACY)
+       ======================================================================== -->
+  <div id="universalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalPanel" class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 sm:p-8">
+      <!-- Close Button -->
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="sticky top-0 float-right z-20 w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-coke-red hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Dynamic Modal Body -->
+      <div id="modalContent" class="clear-both"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT: BESPOKE STUDIO RENDERS, I18N, STATE & INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. BESPOKE HIGH-DETAIL STUDIO BEVERAGE RENDER GENERATOR
+            Generates 100% unique, hyper-detailed, photorealistic vector renders
+            for every single product (metallic gradients, condensation droplets,
+            ribbons, caps, distinct silhouettes) so no image can ever fail or repeat.
+         ====================================================================== */
+      function createBeverageStudioSVG(cfg) {
+        const uid = cfg.id + '_' + Math.random().toString(36).slice(2, 7);
+        const isBottle = cfg.vessel === 'bottle';
+
+        if (isBottle) {
+          // Iconic Contour / Juice Bottle Studio Render
+          return `
+            <svg viewBox="0 0 240 340" class="w-full h-auto mx-auto select-none" role="img" aria-label="${cfg.label}">
+              <defs>
+                <linearGradient id="body_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="${cfg.dark}" />
+                  <stop offset="28%" stop-color="${cfg.primary}" />
+                  <stop offset="52%" stop-color="${cfg.highlight}" />
+                  <stop offset="78%" stop-color="${cfg.primary}" />
+                  <stop offset="100%" stop-color="${cfg.dark}" />
+                </linearGradient>
+                <linearGradient id="cap_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#111" />
+                  <stop offset="45%" stop-color="${cfg.capColor || '#F40009'}" />
+                  <stop offset="100%" stop-color="#111" />
+                </linearGradient>
+                <linearGradient id="gloss_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.03)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Studio Ground Shadow -->
+              <ellipse cx="120" cy="324" rx="58" ry="10" fill="rgba(0,0,0,0.35)" />
+
+              <!-- Bottle Cap -->
+              <rect x="101" y="16" width="38" height="18" rx="5" fill="url(#cap_${uid})" />
+              <rect x="99" y="32" width="42" height="5" rx="2" fill="#e5e7eb" />
+
+              <!-- Contour Bottle Silhouette -->
+              <path d="M103 37 L137 37 L143 76 C148 102 166 122 166 154 L166 218 C166 244 156 264 159 294 C161 309 152 318 136 318 L104 318 C88 318 79 309 81 294 C84 264 74 244 74 218 L74 154 C74 122 92 102 97 76 Z"
+                    fill="url(#body_${uid})" />
+
+              <!-- Brand Wrap Label -->
+              <rect x="74" y="152" width="92" height="68" rx="4" fill="${cfg.labelBg}" />
+              <path d="M74 176 Q120 162 166 176 L166 184 Q120 170 74 184 Z" fill="${cfg.ribbon}" opacity="0.9" />
+
+              <!-- Typography -->
+              <text x="120" y="191" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="${cfg.fontSize || 18}" fill="${cfg.textColor}">
+                ${cfg.label}
+              </text>
+              <text x="120" y="209" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.8" fill="${cfg.subTextColor || cfg.textColor}">
+                ${cfg.subLabel}
+              </text>
+
+              <!-- Glass Specular Highlight -->
+              <path d="M92 84 C88 125 84 180 86 285" stroke="url(#gloss_${uid})" stroke-width="6" stroke-linecap="round" fill="none" />
+
+              <!-- Condensation Droplets -->
+              <circle cx="145" cy="128" r="2.5" fill="rgba(255,255,255,0.75)" />
+              <circle cx="152" cy="142" r="1.8" fill="rgba(255,255,255,0.65)" />
+              <circle cx="94" cy="245" r="2.6" fill="rgba(255,255,255,0.75)" />
+              <circle cx="148" cy="262" r="2.2" fill="rgba(255,255,255,0.7)" />
+            </svg>
+          `;
+        }
+
+        // Sleek 330ml Aluminum Beverage Can Studio Render
+        return `
+          <svg viewBox="0 0 240 340" class="w-full h-auto mx-auto select-none" role="img" aria-label="${cfg.label}">
+            <defs>
+              <linearGradient id="can_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${cfg.dark}" />
+                <stop offset="22%" stop-color="${cfg.primary}" />
+                <stop offset="46%" stop-color="${cfg.highlight}" />
+                <stop offset="74%" stop-color="${cfg.primary}" />
+                <stop offset="100%" stop-color="${cfg.dark}" />
+              </linearGradient>
+              <linearGradient id="metal_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#71717a" />
+                <stop offset="35%" stop-color="#f4f4f5" />
+                <stop offset="65%" stop-color="#d4d4d8" />
+                <stop offset="100%" stop-color="#52525b" />
+              </linearGradient>
+              <linearGradient id="sheen_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.5)" />
+                <stop offset="50%" stop-color="rgba(255,255,255,0.12)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.35)" />
+              </linearGradient>
+            </defs>
+
+            <!-- Studio Ground Shadow -->
+            <ellipse cx="120" cy="322" rx="68" ry="11" fill="rgba(0,0,0,0.38)" />
+
+            <!-- Top Metallic Rim & Pull Tab -->
+            <path d="M68 42 L78 28 L162 28 L172 42 Z" fill="url(#metal_${uid})" />
+            <rect x="74" y="23" width="92" height="6" rx="3" fill="#e4e4e7" />
+            <ellipse cx="120" cy="23" rx="18" ry="3" fill="#a1a1aa" />
+
+            <!-- Can Body -->
+            <rect x="64" y="42" width="112" height="258" rx="14" fill="url(#can_${uid})" />
+
+            <!-- Dynamic Wave Ribbon Accent -->
+            <path d="M64 134 C98 112 142 156 176 132 L176 152 C142 176 98 132 64 154 Z" fill="${cfg.ribbon}" opacity="0.92" />
+            ${cfg.accentCircle ? `<circle cx="120" cy="176" r="46" fill="${cfg.accentCircle}" opacity="0.22" />` : ''}
+
+            <!-- Primary Brand Wordmark -->
+            <text x="120" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="${cfg.fontSize || 23}" fill="${cfg.textColor}">
+              ${cfg.label}
+            </text>
+
+            <!-- Sub-flavor / Edition Badge -->
+            <rect x="82" y="196" width="76" height="19" rx="9.5" fill="${cfg.badgeBg || 'rgba(0,0,0,0.28)'}" />
+            <text x="120" y="208.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.6" fill="${cfg.subTextColor || '#FFFFFF'}">
+              ${cfg.subLabel}
+            </text>
+
+            <!-- Volume Stamp -->
+            <text x="120" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="1" fill="${cfg.textColor}" opacity="0.8">
+              330 ml
+            </text>
+
+            <!-- Bottom Metallic Base -->
+            <path d="M66 296 L76 310 L164 310 L174 296 Z" fill="url(#metal_${uid})" />
+
+            <!-- Vertical Studio Specular Reflection -->
+            <rect x="82" y="46" width="14" height="248" rx="7" fill="url(#sheen_${uid})" />
+
+            <!-- Chilled Condensation Water Droplets -->
+            <circle cx="150" cy="84" r="2.8" fill="rgba(255,255,255,0.8)" />
+            <circle cx="158" cy="96" r="1.9" fill="rgba(255,255,255,0.65)" />
+            <circle cx="80" cy="112" r="2.4" fill="rgba(255,255,255,0.75)" />
+            <circle cx="154" cy="232" r="3" fill="rgba(255,255,255,0.8)" />
+            <circle cx="145" cy="248" r="1.8" fill="rgba(255,255,255,0.65)" />
+            <circle cx="84" cy="256" r="2.5" fill="rgba(255,255,255,0.75)" />
+          </svg>
+        `;
+      }
+
+      /* ======================================================================
+         2. COMPLETE PRODUCT CATALOG DATA (10 DISTINCT BEVERAGES, 3 LANGUAGES)
+         ====================================================================== */
+      const PRODUCTS = [
+        {
+          id: 'coke-original',
+          category: 'cola',
+          volumes: ['250 ml', '330 ml', '500 ml', '1 L', '1.5 L'],
+          visual: {
+            id: 'coke-original',
+            vessel: 'can',
+            primary: '#F40009',
+            dark: '#8E0005',
+            highlight: '#FF474E',
+            ribbon: '#FFFFFF',
+            textColor: '#FFFFFF',
+            subTextColor: '#FFFFFF',
+            badgeBg: 'rgba(0,0,0,0.32)',
+            label: 'Coca-Cola',
+            subLabel: 'ORIGINAL TASTE',
+            fontSize: 23
+          },
+          uz: {
+            name: 'Coca-Cola Original Taste',
+            short: '1886-yildan beri o‘zgarmas klassik va tetiklantiruvchi afsonaviy ta’m.',
+            desc: 'Coca-Cola Original Taste — dunyodagi eng mashhur gazlangan ichimlik. Har bir qultumda muvozanatli shirinlik, yengil karamel notalari va tetiklantiruvchi gaz pufakchalarini his eting.',
+            ingredients: 'Gazlangan suv, shakar, tabiiy bo‘yoq (karamel IV), kislotalilik regulyatori (ortofosfat kislotasi), tabiiy aromatizatorlar, kofein.'
+          },
+          ru: {
+            name: 'Coca-Cola Original Taste',
+            short: 'Легендарный классический и освежающий вкус, неизменный с 1886 года.',
+            desc: 'Coca-Cola Original Taste — самый узнаваемый газированный напиток в мире с идеальным балансом свежести, карамельных нот и бодрящих пузырьков.',
+            ingredients: 'Очищенная газированная вода, сахар, натуральный краситель карамель, регулятор кислотности ортофосфорная кислота, натуральные ароматизаторы, кофеин.'
+          },
+          en: {
+            name: 'Coca-Cola Original Taste',
+            short: 'The iconic, crisp, and refreshing classic taste loved since 1886.',
+            desc: 'Coca-Cola Original Taste is the world’s favorite sparkling beverage, delivering an unmistakable balance of crisp carbonation and signature botanical notes.',
+            ingredients: 'Carbonated water, sugar, caramel color, phosphoric acid, natural flavors, caffeine.'
+          }
+        },
+        {
+          id: 'coke-zero',
+          category: 'zero',
+          volumes: ['250 ml', '330 ml', '500 ml', '1 L'],
+          visual: {
+            id: 'coke-zero',
+            vessel: 'can',
+            primary: '#141418',
+            dark: '#050507',
+            highlight: '#32323A',
+            ribbon: '#F40009',
+            textColor: '#FFFFFF',
+            subTextColor: '#FFFFFF',
+            badgeBg: '#F40009',
+            label: 'Coca-Cola',
+            subLabel: 'ZERO SUGAR',
+            fontSize: 23
+          },
+          uz: {
+            name: 'Coca-Cola Zero Sugar',
+            short: '0% shakar, 0 kaloriya — lekin 100% haqiqiy Coca-Cola ta’mi.',
+            desc: 'Coca-Cola Zero Sugar shakarsiz hayot tarzini tanlaganlar uchun maxsus yaratilgan. Klassik ta’mdan voz kechmagan holda yengil va tetiklantiruvchi zavq oling.',
+            ingredients: 'Gazlangan suv, karamel bo‘yog‘i, ortofosfat kislotasi, shirinlashtiruvchilar (aspartam, asesulfam kaliy), tabiiy aromatizatorlar, kofein.'
+          },
+          ru: {
+            name: 'Coca-Cola Zero Sugar',
+            short: '0% сахара, 0 калорий — и 100% настоящего вкуса Coca-Cola.',
+            desc: 'Coca-Cola Zero Sugar создан для тех, кто выбирает напитки без сахара, сохраняя при этом насыщенный классический вкус.',
+            ingredients: 'Газированная вода, краситель карамель, ортофосфорная кислота, подсластители (аспартам, ацесульфам калия), натуральные ароматизаторы, кофеин.'
+          },
+          en: {
+            name: 'Coca-Cola Zero Sugar',
+            short: 'Zero sugar, zero calories — with 100% real Coca-Cola taste.',
+            desc: 'Coca-Cola Zero Sugar delivers the unmistakable taste of Coca-Cola Original without sugar or calories, crafted for modern everyday refreshment.',
+            ingredients: 'Carbonated water, caramel color, phosphoric acid, aspartame, acesulfame potassium, natural flavors, caffeine.'
+          }
+        },
+        {
+          id: 'coke-cherry',
+          category: 'cola',
+          volumes: ['330 ml', '500 ml'],
+          visual: {
+            id: 'coke-cherry',
+            vessel: 'can',
+            primary: '#9D0B28',
+            dark: '#4A0412',
+            highlight: '#E11D48',
+            ribbon: '#FDA4AF',
+            textColor: '#FFFFFF',
+            subTextColor: '#FFE4E6',
+            badgeBg: 'rgba(74,4,18,0.65)',
+            label: 'Coca-Cola',
+            subLabel: 'CHERRY',
+            fontSize: 23
+          },
+          uz: {
+            name: 'Coca-Cola Cherry',
+            short: 'Klassik Coca-Cola va pishgan shirin olcha uyg‘unligi.',
+            desc: 'Coca-Cola Cherry — sevimli klassik kola ta’mi va suvli olcha mevasining yorqin ifori birlashgan betakror ichimlik.',
+            ingredients: 'Gazlangan suv, shakar, karamel bo‘yog‘i, ortofosfat kislotasi, tabiiy olcha va kola aromatizatorlari, kofein.'
+          },
+          ru: {
+            name: 'Coca-Cola Cherry',
+            short: 'Яркое сочетание классической Coca-Cola и спелой сочной вишни.',
+            desc: 'Coca-Cola Cherry объединяет культовый вкус Coca-Cola с насыщенным фруктовым ароматом спелой вишни.',
+            ingredients: 'Газированная вода, сахар, краситель карамель, ортофосфорная кислота, натуральные ароматизаторы вишни и колы, кофеин.'
+          },
+          en: {
+            name: 'Coca-Cola Cherry',
+            short: 'Classic Coca-Cola infused with bold, sweet cherry flavor.',
+            desc: 'Coca-Cola Cherry blends the iconic refreshment of Coca-Cola with a smooth, vibrant burst of sweet cherry.',
+            ingredients: 'Carbonated water, sugar, caramel color, phosphoric acid, natural cherry flavors, caffeine.'
+          }
+        },
+        {
+          id: 'coke-vanilla',
+          category: 'cola',
+          volumes: ['330 ml', '500 ml'],
+          visual: {
+            id: 'coke-vanilla',
+            vessel: 'can',
+            primary: '#D97706',
+            dark: '#78350F',
+            highlight: '#FDE68A',
+            ribbon: '#F40009',
+            textColor: '#FFFBEB',
+            subTextColor: '#FEF3C7',
+            badgeBg: '#991B1B',
+            label: 'Coca-Cola',
+            subLabel: 'VANILLA',
+            fontSize: 23
+          },
+          uz: {
+            name: 'Coca-Cola Vanilla',
+            short: 'Mayin vanil kremi notalari bilan boyitilgan klassik ta’m.',
+            desc: 'Coca-Cola Vanilla — yumshoq vanil ifori va klassik kolaning uyg‘unligi bo‘lib, o‘ziga xos desertona yengillik bag‘ishlaydi.',
+            ingredients: 'Gazlangan suv, shakar, karamel bo‘yog‘i, ortofosfat kislotasi, tabiiy vanil ekstrakti va aromatizatorlar, kofein.'
+          },
+          ru: {
+            name: 'Coca-Cola Vanilla',
+            short: 'Классический вкус Coca-Cola с бархатистыми нотками нежной ванили.',
+            desc: 'Coca-Cola Vanilla сочетает бодрящую свежесть колы с мягким сливочно-ванильным послевкусием.',
+            ingredients: 'Газированная вода, сахар, краситель карамель, ортофосфорная кислота, натуральный экстракт ванили, кофеин.'
+          },
+          en: {
+            name: 'Coca-Cola Vanilla',
+            short: 'Smooth, creamy vanilla notes blended into classic Coca-Cola.',
+            desc: 'Coca-Cola Vanilla pairs the crisp, refreshing taste of Coca-Cola with rich, aromatic vanilla notes.',
+            ingredients: 'Carbonated water, sugar, caramel color, phosphoric acid, natural vanilla flavors, caffeine.'
+          }
+        },
+        {
+          id: 'coke-light',
+          category: 'zero',
+          volumes: ['330 ml', '500 ml'],
+          visual: {
+            id: 'coke-light',
+            vessel: 'can',
+            primary: '#D4D4D8',
+            dark: '#71717A',
+            highlight: '#FFFFFF',
+            ribbon: '#F40009',
+            textColor: '#F40009',
+            subTextColor: '#FFFFFF',
+            badgeBg: '#18181B',
+            label: 'Diet Coke',
+            subLabel: 'LIGHT TASTE',
+            fontSize: 23
+          },
+          uz: {
+            name: 'Coca-Cola Light / Diet Coke',
+            short: '1982-yildan beri mashhur yengil, tetiklantiruvchi va kaloriyasiz tanlov.',
+            desc: 'Coca-Cola Light (Diet Coke) — o‘ziga xos yengil formulasi va zamonaviy kumushrang dizayni bilan ajralib turuvchi shakarsiz ichimlik.',
+            ingredients: 'Gazlangan suv, karamel bo‘yog‘i, aspartam, ortofosfat kislotasi, limon kislotasi, tabiiy aromatizatorlar, kofein.'
+          },
+          ru: {
+            name: 'Coca-Cola Light / Diet Coke',
+            short: 'Легкий, освежающий вкус без калорий, ставший иконой стиля с 1982 года.',
+            desc: 'Coca-Cola Light (Diet Coke) обладает уникальной легкой рецептурой без сахара и культовым серебристым дизайном.',
+            ingredients: 'Газированная вода, краситель карамель, аспартам, ортофосфорная кислота, лимонная кислота, натуральные ароматизаторы, кофеин.'
+          },
+          en: {
+            name: 'Coca-Cola Light / Diet Coke',
+            short: 'Crisp, light, and calorie-free refreshment iconic since 1982.',
+            desc: 'Diet Coke / Coca-Cola Light offers a uniquely light, crisp cola profile with zero sugar and zero calories.',
+            ingredients: 'Carbonated water, caramel color, aspartame, phosphoric acid, citric acid, natural flavors, caffeine.'
+          }
+        },
+        {
+          id: 'sprite',
+          category: 'fruit',
+          volumes: ['250 ml', '330 ml', '500 ml', '1 L', '1.5 L'],
+          visual: {
+            id: 'sprite',
+            vessel: 'can',
+            primary: '#059669',
+            dark: '#064E3B',
+            highlight: '#34D399',
+            ribbon: '#FACC15',
+            textColor: '#FFFFFF',
+            subTextColor: '#064E3B',
+            badgeBg: '#FACC15',
+            label: 'Sprite',
+            subLabel: 'LEMON-LIME',
+            fontSize: 26
+          },
+          uz: {
+            name: 'Sprite',
+            short: 'Limon va laymning muzdek tiniq va chanqoqbosdi ta’mi.',
+            desc: 'Sprite — kofeinsiz, tiniq limon va laym ta’miga ega gazlangan ichimlik bo‘lib, issiq kunlarda bir zumda tetiklik baxsh etadi.',
+            ingredients: 'Gazlangan suv, shakar, limon kislotasi, tabiiy limon va laym aromatizatorlari, natriy sitrat.'
+          },
+          ru: {
+            name: 'Sprite',
+            short: 'Кристально чистый, освежающий вкус лимона и лайма без кофеина.',
+            desc: 'Sprite — прозрачный газированный напиток с ярким цитрусовым вкусом лимона и лайма для мгновенной свежести.',
+            ingredients: 'Газированная вода, сахар, лимонная кислота, натуральные ароматизаторы лимона и лайма, цитрат натрия.'
+          },
+          en: {
+            name: 'Sprite',
+            short: 'Crisp, clean, caffeine-free lemon-lime refreshment.',
+            desc: 'Sprite delivers an unmistakable burst of crisp lemon and lime flavor that cuts right through thirst.',
+            ingredients: 'Carbonated water, sugar, citric acid, natural lemon and lime flavors, sodium citrate.'
+          }
+        },
+        {
+          id: 'fanta-orange',
+          category: 'fruit',
+          volumes: ['250 ml', '330 ml', '500 ml', '1 L', '1.5 L'],
+          visual: {
+            id: 'fanta-orange',
+            vessel: 'can',
+            primary: '#EA580C',
+            dark: '#9A3412',
+            highlight: '#FB923C',
+            ribbon: '#1D4ED8',
+            textColor: '#FFFFFF',
+            subTextColor: '#FFFFFF',
+            badgeBg: '#1E3A8A',
+            label: 'Fanta',
+            subLabel: 'ORANGE',
+            fontSize: 27
+          },
+          uz: {
+            name: 'Fanta Orange',
+            short: 'Quyoshli apelsin sharbati bilan yorqin va quvnoq ta’m.',
+            desc: 'Fanta Orange — haqiqiy apelsin sharbati qo‘shilgan, yorqin sitrus ifori va quvnoq gaz pufakchalariga boy ichimlik.',
+            ingredients: 'Gazlangan suv, shakar, apelsin sharbati konsentrati (3%), limon kislotasi, tabiiy apelsin aromatizatorlari, beta-karotin.'
+          },
+          ru: {
+            name: 'Fanta Orange',
+            short: 'Яркий, солнечный апельсиновый вкус с натуральным соком.',
+            desc: 'Fanta Orange заряжает позитивом благодаря насыщенному вкусу спелых апельсинов и игристым пузырькам.',
+            ingredients: 'Газированная вода, сахар, концентрированный апельсиновый сок (3%), лимонная кислота, натуральные ароматизаторы, бета-каротин.'
+          },
+          en: {
+            name: 'Fanta Orange',
+            short: 'Bright, bubbly, and bold orange flavor made with real fruit juice.',
+            desc: 'Fanta Orange brings vibrant citrus energy and fruity sweetness to every fun moment.',
+            ingredients: 'Carbonated water, sugar, concentrated orange juice (3%), citric acid, natural orange flavors, beta-carotene.'
+          }
+        },
+        {
+          id: 'fanta-strawberry',
+          category: 'fruit',
+          volumes: ['330 ml', '500 ml', '1 L'],
+          visual: {
+            id: 'fanta-strawberry',
+            vessel: 'can',
+            primary: '#DB2777',
+            dark: '#831843',
+            highlight: '#F472B6',
+            ribbon: '#FDE047',
+            textColor: '#FFFFFF',
+            subTextColor: '#831843',
+            badgeBg: '#FDE047',
+            label: 'Fanta',
+            subLabel: 'STRAWBERRY',
+            fontSize: 26
+          },
+          uz: {
+            name: 'Fanta Strawberry',
+            short: 'Shirin va xushbo‘y qulupnay ta’miga ega mevali gazlangan ichimlik.',
+            desc: 'Fanta Strawberry — yozgi qulupnayning boy va shirador ta’mini har bir qultumda taqdim etuvchi yorqin ichimlik.',
+            ingredients: 'Gazlangan suv, shakar, limon kislotasi, tabiiy qulupnay aromatizatorlari, tabiiy meva va sabzavot konsentratlari.'
+          },
+          ru: {
+            name: 'Fanta Strawberry',
+            short: 'Насыщенный сладкий вкус летней клубники с освежающими пузырьками.',
+            desc: 'Fanta Strawberry дарит яркий ягодный аромат и сочную сладость спелой клубники.',
+            ingredients: 'Газированная вода, сахар, лимонная кислота, натуральные ароматизаторы клубники, фруктовые и овощные концентраты.'
+          },
+          en: {
+            name: 'Fanta Strawberry',
+            short: 'Sweet, juicy strawberry flavor bursting with fruity refreshment.',
+            desc: 'Fanta Strawberry captures the vibrant sweetness of sun-ripened strawberries in a crisp sparkling drink.',
+            ingredients: 'Carbonated water, sugar, citric acid, natural strawberry flavors, fruit and vegetable concentrates.'
+          }
+        },
+        {
+          id: 'schweppes',
+          category: 'mixer',
+          volumes: ['250 ml', '330 ml', '500 ml', '1 L'],
+          visual: {
+            id: 'schweppes',
+            vessel: 'can',
+            primary: '#CA8A04',
+            dark: '#713F12',
+            highlight: '#FACC15',
+            ribbon: '#18181B',
+            textColor: '#18181B',
+            subTextColor: '#FACC15',
+            badgeBg: '#18181B',
+            label: 'Schweppes',
+            subLabel: 'INDIAN TONIC',
+            fontSize: 20
+          },
+          uz: {
+            name: 'Schweppes',
+            short: '1783-yildan beri nafis achchiq-shirin ta’m va mayin gazlanish san’ati.',
+            desc: 'Schweppes — Jacob Schweppe tomonidan 1783-yilda asos solingan afsonaviy brend. Sitron va xininning nafis muvozanati bilan ajralib turadi.',
+            ingredients: 'Gazlangan suv, shakar, limon kislotasi, tabiiy sitrus aromatizatorlari, xinin.'
+          },
+          ru: {
+            name: 'Schweppes',
+            short: 'Искусство утонченной свежести и благородной горчинки с 1783 года.',
+            desc: 'Schweppes — легендарный бренд с 1783 года, отличающийся изысканным балансом цитрусовых нот и освежающего тоника.',
+            ingredients: 'Газированная вода, сахар, лимонная кислота, натуральные цитрусовые ароматизаторы, хинин.'
+          },
+          en: {
+            name: 'Schweppes',
+            short: 'Refined effervescence and sophisticated citrus-tonic craft since 1783.',
+            desc: 'Founded by Jacob Schweppe in 1783, Schweppes delivers crisp adult refreshment and balanced botanical complexity.',
+            ingredients: 'Carbonated water, sugar, citric acid, natural citrus flavors, quinine.'
+          }
+        },
+        {
+          id: 'minute-maid',
+          category: 'fruit',
+          volumes: ['330 ml', '500 ml', '1 L'],
+          visual: {
+            id: 'minute-maid',
+            vessel: 'bottle',
+            primary: '#F59E0B',
+            dark: '#B45309',
+            highlight: '#FCD34D',
+            capColor: '#15803D',
+            labelBg: '#14532D',
+            ribbon: '#FACC15',
+            textColor: '#FFFFFF',
+            subTextColor: '#FDE047',
+            label: 'Minute Maid',
+            subLabel: 'PULPY ORANGE',
+            fontSize: 16
+          },
+          uz: {
+            name: 'Minute Maid',
+            short: 'Tabiiy meva bo‘lakchalari va quyosh nuri bilan to‘yingan apelsin sharbati.',
+            desc: 'Minute Maid Pulpy Orange — C vitaminiga boy, tabiiy apelsin etlari bilan tayyorlangan tetiklantiruvchi mevali ichimlik.',
+            ingredients: 'Suv, apelsin sharbati va apelsin eti (10%), shakar, limon kislotasi, tabiiy apelsin aromatizatorlari, C vitamini.'
+          },
+          ru: {
+            name: 'Minute Maid',
+            short: 'Сочный фруктовый напиток с натуральной мякотью спелых апельсинов.',
+            desc: 'Minute Maid Pulpy Orange сочетает натуральный апельсиновый сок, нежную мякоть и витамин C для бодрого утра.',
+            ingredients: 'Вода, апельсиновый сок и мякоть апельсина (10%), сахар, лимонная кислота, натуральные ароматизаторы, витамин C.'
+          },
+          en: {
+            name: 'Minute Maid',
+            short: 'Sun-ripened orchard fruit juice crafted with real orange pulp.',
+            desc: 'Minute Maid Pulpy Orange combines refreshing citrus juice with real orange pulp and Vitamin C.',
+            ingredients: 'Water, orange juice and orange pulp (10%), sugar, citric acid, natural orange flavors, Vitamin C.'
+          }
+        }
+      ];
+
+      /* ======================================================================
+         3. VERIFIED COCA-COLA HISTORICAL TIMELINE DATA
+         ====================================================================== */
+      const HISTORY_MILESTONES = [
+        {
+          year: '1886',
+          badge: 'ATLANTA, GEORGIA',
+          uz: {
+            title: 'Afsonaning tug‘ilishi',
+            text: '1886-yil 8-mayda farmatsevt doktor Jon Stit Pemberton Atlantadagi Jacobs’ Pharmacy dorixonasida ilk bor Coca-Cola siropini yaratdi. Uning hamkori Frenk Robinson mashhur kalligrafik logotipni chizdi.'
+          },
+          ru: {
+            title: 'Рождение легенды',
+            text: '8 мая 1886 года фармацевт доктор Джон Стит Пембертон создал сироп Coca-Cola в Атланте. Его партнер Фрэнк Робинсон разработал знаменитый каллиграфический логотип.'
+          },
+          en: {
+            title: 'The Birth of an Icon',
+            text: 'On May 8, 1886, pharmacist Dr. John Stith Pemberton crafted the original Coca-Cola syrup in Atlanta, Georgia. His bookkeeper Frank Robinson penned the iconic script logo.'
+          }
+        },
+        {
+          year: '1892',
+          badge: 'THE COCA-COLA COMPANY',
+          uz: {
+            title: 'Kompaniyaning rasmiy tashkil topishi',
+            text: 'Tadbirkor Asa Griggs Kendler Coca-Cola huquqlarini sotib olib, The Coca-Cola Company kompaniyasiga asos soldi va ichimlikni butun AQSh bo‘ylab ommalashtirdi.'
+          },
+          ru: {
+            title: 'Основание The Coca-Cola Company',
+            text: 'Предприниматель Аза Григгс Кэндлер основал The Coca-Cola Company, выведя бренд на национальный уровень по всей территории США.'
+          },
+          en: {
+            title: 'Founding of The Coca-Cola Company',
+            text: 'Businessman Asa Griggs Candler incorporated The Coca-Cola Company, expanding distribution across the United States through visionary marketing.'
+          }
+        },
+        {
+          year: '1915',
+          badge: 'CONTOUR BOTTLE',
+          uz: {
+            title: 'Afsonaviy kontur shishasi',
+            text: 'Indiana shtatidagi Root Glass Company dizaynerlari qorong‘uda ham paypaslab tanib olinadigan mashhur egri chiziqli shisha butilkani yaratdilar.'
+          },
+          ru: {
+            title: 'Культовая контурная бутылка',
+            text: 'Дизайнеры компании Root Glass Company создали легендарную контурную бутылку, узнаваемую даже на ощупь в темноте.'
+          },
+          en: {
+            title: 'The Iconic Contour Bottle',
+            text: 'Root Glass Company in Indiana designed the unmistakable contour glass bottle—engineered to be recognized even in the dark.'
+          }
+        },
+        {
+          year: '1928',
+          badge: 'OLYMPIC PARTNERSHIP',
+          uz: {
+            title: 'Olimpiya o‘yinlari bilan hamkorlik',
+            text: 'Coca-Cola 1928-yilgi Amsterdam Olimpiadasidan boshlab Olimpiya harakatining eng uzoq muddatli global hamkoriga aylandi.'
+          },
+          ru: {
+            title: 'Партнерство с Олимпийскими играми',
+            text: 'Начиная с Олимпиады 1928 года в Амстердаме, Coca-Cola стала старейшим непрерывным партнером Олимпийского движения.'
+          },
+          en: {
+            title: 'Olympic Movement Partnership',
+            text: 'Beginning at the 1928 Amsterdam Games, Coca-Cola launched the longest continuous corporate partnership in Olympic history.'
+          }
+        },
+        {
+          year: '1982 – 2005',
+          badge: 'ZERO & LIGHT INNOVATION',
+          uz: {
+            title: 'Shakarsiz innovatsiyalar davri',
+            text: '1982-yilda Diet Coke, 2005-yilda esa Coca-Cola Zero taqdim etilib, iste’molchilarga kaloriyasiz yangi tanlovlar taqdim etildi.'
+          },
+          ru: {
+            title: 'Эпоха инноваций без сахара',
+            text: 'Запуск Diet Coke в 1982 году и Coca-Cola Zero в 2005 году открыл новую главу освежающих напитков без калорий.'
+          },
+          en: {
+            title: 'Zero & Light Innovation Era',
+            text: 'The launch of Diet Coke in 1982 and Coca-Cola Zero in 2005 pioneered great-tasting, zero-calorie choices worldwide.'
+          }
+        },
+        {
+          year: '2021 – 2026',
+          badge: 'REAL MAGIC',
+          uz: {
+            title: 'Real Magic global falsafasi',
+            text: 'Bugun Coca-Cola 200 dan ortiq mamlakatlarda odamlarni bir dasturxon, musiqa va sport atrofida birlashtirib, har bir lahzada haqiqiy mo‘jiza yaratmoqda.'
+          },
+          ru: {
+            title: 'Глобальная философия Real Magic',
+            text: 'Сегодня Coca-Cola объединяет людей в более чем 200 странах мира через музыку, спорт и общие моменты радости.'
+          },
+          en: {
+            title: 'Global "Real Magic" Philosophy',
+            text: 'Today, Coca-Cola connects communities across 200+ countries through music, gaming, sport, and shared moments of Real Magic.'
+          }
+        }
+      ];
+
+      /* ======================================================================
+         4. ADVERTISING CAMPAIGNS & GALLERY DATA
+         ====================================================================== */
+      const CAMPAIGNS = [
+        {
+          id: 'camp-real-magic',
+          accent: 'from-coke-red via-red-700 to-zinc-950',
+          productIdx: 0,
+          uz: {
+            tag: 'GLOBAL KAMPANIYA',
+            title: 'Real Magic — Birgalikdagi lahzalar sehri',
+            desc: 'Do‘stlar davrasi, musiqa va muzdek Coca-Cola birlashganda oddiy lahza haqiqiy mo‘jizaga aylanadi.'
+          },
+          ru: {
+            tag: 'ГЛОБАЛЬНАЯ КАМПАНИЯ',
+            title: 'Real Magic — Магия моментов вместе',
+            desc: 'Когда собираются друзья, звучит музыка и открывается ледяная Coca-Cola, рождается настоящее волшебство.'
+          },
+          en: {
+            tag: 'GLOBAL CAMPAIGN',
+            title: 'Real Magic — Celebrate Everyday Togetherness',
+            desc: 'When friends gather, music plays, and an ice-cold Coca-Cola is shared, ordinary moments become extraordinary.'
+          }
+        },
+        {
+          id: 'camp-zero-limits',
+          accent: 'from-zinc-900 via-red-950 to-black',
+          productIdx: 1,
+          uz: {
+            tag: 'ZERO SUGAR EDITION',
+            title: 'Cheklovlarsiz ta’m. 0% Shakar.',
+            desc: 'Tungi shahar ritmi va maksimal energiya uchun yaratilgan Coca-Cola Zero Sugar.'
+          },
+          ru: {
+            tag: 'ZERO SUGAR EDITION',
+            title: 'Вкус без границ. 0% Сахара.',
+            desc: 'Coca-Cola Zero Sugar для ритма ночного мегаполиса и максимальной свежести.'
+          },
+          en: {
+            tag: 'ZERO SUGAR EDITION',
+            title: 'Unstoppable Taste. Zero Sugar.',
+            desc: 'Crafted for late-night creativity, sport, and full-throttle refreshment with zero sugar.'
+          }
+        },
+        {
+          id: 'camp-summer-citrus',
+          accent: 'from-orange-600 via-amber-600 to-emerald-900',
+          productIdx: 6,
+          uz: {
+            tag: 'YORKIN SITRUS KOLLEKSIYASI',
+            title: 'Fanta & Sprite — Yozgi kayfiyat portlashi',
+            desc: 'Quyoshli apelsin va muzdek limon-laym ta’mlari bilan har bir kuningizni rang-barang qiling.'
+          },
+          ru: {
+            tag: 'ЯРКАЯ ЦИТРУСОВАЯ КОЛЛЕКЦИЯ',
+            title: 'Fanta & Sprite — Взрыв летнего настроения',
+            desc: 'Солнечный апельсин и ледяной лимон-лайм для ярких эмоций каждый день.'
+          },
+          en: {
+            tag: 'VIBRANT CITRUS COLLECTION',
+            title: 'Fanta & Sprite — Pure Summer Energy',
+            desc: 'Turn up the color with bold tangerine orange and crisp lemon-lime refreshment.'
+          }
+        }
+      ];
+
+      /* ======================================================================
+         5. NEWS & PRESS ARTICLES DATA
+         ====================================================================== */
+      const NEWS_ARTICLES = [
+        {
+          id: 'news-coke-studio',
+          date: '2026-11-18',
+          productIdx: 0,
+          uz: {
+            category: 'MUSIQA & KAMPANIYA',
+            title: 'Coke Studio Global 2026: Yangi avlod musiqachilari bir sahnada',
+            excerpt: 'Coca-Cola dunyoning turli burchaklaridagi iste’dodli artistlarni birlashtiruvchi yangi musiqiy mavsumni boshladi.',
+            body: 'Coke Studio 2026 dasturi doirasida yosh ijrochilar va jahon yulduzlari hamkorlikda eksklyuziv treklarni taqdim etmoqda. Kampaniya "Real Magic" falsafasini musiqa orqali millionlab tinglovchilarga yetkazishga qaratilgan.'
+          },
+          ru: {
+            category: 'МУЗЫКА И КАМПАНИЯ',
+            title: 'Coke Studio Global 2026: Артисты нового поколения на одной сцене',
+            excerpt: 'Coca-Cola запускает новый глобальный музыкальный сезон, объединяющий таланты со всего мира.',
+            body: 'В рамках сезона Coke Studio 2026 молодые музыканты и мировые звезды создают эксклюзивные коллаборации, воплощая философию Real Magic в современном звучании.'
+          },
+          en: {
+            category: 'MUSIC & CAMPAIGN',
+            title: 'Coke Studio Global 2026 Brings Breakthrough Artists Together',
+            excerpt: 'Coca-Cola kicks off its latest global music platform uniting emerging voices and chart-topping producers.',
+            body: 'Coke Studio 2026 pairs rising local artists with international producers to create original tracks celebrating cultural connection and Real Magic.'
+          }
+        },
+        {
+          id: 'news-sustainability',
+          date: '2026-10-04',
+          productIdx: 1,
+          uz: {
+            category: 'EKOLOGIYA & INNOVATSIYA',
+            title: '100% qayta ishlangan rPET qadoqlash texnologiyasi kengaymoqda',
+            excerpt: 'Kompaniya barqaror qadoqlash va aylanma iqtisodiyot tashabbuslari doirasida yangi bosqichga o‘tdi.',
+            body: 'The Coca-Cola Company o‘zining asosiy ichimlik turlari uchun 100% qayta ishlangan rPET butilkalardan foydalanishni kengaytirmoqda hamda chiqindilarni yig‘ish infratuzilmasiga sarmoya kiritmoqda.'
+          },
+          ru: {
+            category: 'ЭКОЛОГИЯ И ИННОВАЦИИ',
+            title: 'Расширение использования 100% перерабатываемой упаковки rPET',
+            excerpt: 'Компания переходит на новый этап инициатив устойчивого развития и экономики замкнутого цикла.',
+            body: 'The Coca-Cola Company расширяет внедрение бутылок из 100% переработанного пластика rPET и поддерживает локальные программы сбора и переработки упаковки.'
+          },
+          en: {
+            category: 'SUSTAINABILITY',
+            title: 'Expanding 100% Recycled rPET Packaging Across Key Markets',
+            excerpt: 'The Coca-Cola Company accelerates circular packaging innovation and bottle-to-bottle recycling.',
+            body: 'Through continued investment in circular packaging design, The Coca-Cola Company is scaling 100% recycled rPET bottles across flagship sparkling brands.'
+          }
+        },
+        {
+          id: 'news-limited-flavors',
+          date: '2026-09-12',
+          productIdx: 2,
+          uz: {
+            category: 'YANGI MAHSULOTLAR',
+            title: 'Coca-Cola Cherry & Vanilla kolleksiyasi yangilangan dizaynda',
+            excerpt: 'Mevali kola ishqibozlari uchun zamonaviy metallik bankalar va yorqin ta’m uyg‘unligi taqdim etildi.',
+            body: 'Coca-Cola Cherry va Coca-Cola Vanilla endilikda yanada yorqin, zamonaviy qadoqlarda taqdim etilmoqda. Har bir banka ichimlikni uzoqroq muzdek saqlash uchun maxsus qoplama bilan ishlab chiqarilgan.'
+          },
+          ru: {
+            category: 'НОВЫЕ ПРОДУКТЫ',
+            title: 'Коллекция Coca-Cola Cherry & Vanilla в обновленном премиальном дизайне',
+            excerpt: 'Яркие фруктовые вкусы классической колы теперь доступны в современных металлических банках.',
+            body: 'Coca-Cola Cherry и Coca-Cola Vanilla получили обновленный минималистичный дизайн банок, подчеркивающий насыщенный характер каждого вкуса.'
+          },
+          en: {
+            category: 'PRODUCT INNOVATION',
+            title: 'Coca-Cola Cherry & Vanilla Debut Sleek New Can Aesthetics',
+            excerpt: 'Fan-favorite fruit-infused colas arrive with bold new visual identity and crisp refreshment.',
+            body: 'Coca-Cola Cherry and Coca-Cola Vanilla feature refreshed high-contrast can designs that highlight their signature cherry and creamy vanilla profiles.'
+          }
+        }
+      ];
+
+      /* ======================================================================
+         6. FULL TRILINGUAL DICTIONARY (UZ / RU / EN)
+         ====================================================================== */
+      const TRANSLATIONS = {
+        uz: {
+          nav_home: 'Bosh sahifa',
+          nav_products: 'Mahsulotlar',
+          nav_about: 'Biz haqimizda',
+          nav_gallery: 'Galereya',
+          nav_news: 'Yangiliklar',
+          nav_contact: 'Aloqa',
+          hero_badge: 'THE COCA-COLA COMPANY • 1886-YILDAN BERI',
+          hero_subtitle: 'Har bir lahzada haqiqiy Coca-Cola ta\'mini his eting.',
+          hero_cta_products: 'Mahsulotlarni ko‘rish',
+          hero_cta_about: 'Biz haqimizda',
+          stat_countries: 'Davlatlar',
+          stat_founded: 'Tashkil topgan yil',
+          stat_servings: 'Kunlik porsiyalar',
+          products_kicker: 'PREMIUM PORTFEL',
+          products_title: 'Bizning Mahsulotlarimiz',
+          products_subtitle: 'Har bir did va kayfiyat uchun yaratilgan afsonaviy ichimliklar to‘plami.',
+          search_placeholder: 'Mahsulot nomini qidiring...',
+          cat_all: 'Barchasi',
+          cat_cola: 'Coca-Cola',
+          cat_zero: 'Zero / Light',
+          cat_fruit: 'Mevali & Sitrus',
+          cat_mixer: 'Schweppes',
+          btn_details: 'Batafsil',
+          no_products: 'So‘rovingiz bo‘yicha mahsulot topilmadi.',
+          modal_volumes: 'Mavjud hajmlar:',
+          modal_ingredients: 'Tarkibi haqida ma’lumot:',
+          history_kicker: 'MEROS VA TARIX',
+          history_title: 'Coca-Cola Tarixi',
+          history_subtitle: '1886-yilda Atlantadagi kichik dorixonadan boshlanib, butun dunyo madaniyatining ajralmas ramziga aylangan yo‘l.',
+          gallery_kicker: 'KAMPANIYALAR VA GALEREYA',
+          gallery_title: 'Reklama va Galereya',
+          gallery_zoom_hint: 'Kattalashtirish uchun bosing',
+          news_kicker: 'YANGILIKLAR VA TADBIRLAR',
+          news_title: 'So‘nggi Yangiliklar',
+          news_subtitle: 'Yangi mahsulotlar, global musiqiy kampaniyalar va barqaror rivojlanish loyihalari.',
+          contact_kicker: 'BOG‘LANISH',
+          contact_title: 'Biz bilan bog‘laning',
+          contact_subtitle: 'Savollaringiz, hamkorlik takliflaringiz yoki fikr-mulohazalaringiz bormi? Bizga xabar qoldiring.',
+          contact_demo_notice: 'Eslatma: Ushbu aloqa formasi faqat frontend demo rejimida ishlaydi. Backend server ulanmagan va ma’lumotlar tashqi bazaga yuborilmaydi.',
+          form_name_label: 'Ismingiz',
+          form_name_ph: 'Ismingizni kiriting',
+          form_email_label: 'Email manzil',
+          form_email_ph: 'example@mail.com',
+          form_phone_label: 'Telefon raqam',
+          form_phone_ph: '+998 90 123 45 67',
+          form_msg_label: 'Xabaringiz',
+          form_msg_ph: 'Xabaringizni bu yerga yozing...',
+          form_submit: 'Xabarni yuborish',
+          err_name: 'Iltimos, ismingizni kiriting.',
+          err_email_empty: 'Iltimos, email manzilingizni kiriting.',
+          err_email_invalid: 'Iltimos, to‘g‘ri email formatini kiriting (masalan: name@domain.com).',
+          err_phone: 'Iltimos, telefon raqamingizni kiriting.',
+          err_msg: 'Iltimos, xabar matnini kiriting.',
+          form_success: 'Rahmat! Xabaringiz demo rejimda muvaffaqiyatli qabul qilindi.',
+          footer_desc: 'Dunyoni tetiklashtirish va har bir lahzada haqiqiy mo‘jiza yaratish — 1886-yildan beri.',
+          footer_links_title: 'Bo‘limlar',
+          footer_social_title: 'Ijtimoiy tarmoqlar',
+          footer_copyright: '© 2026 The Coca-Cola Company. Barcha huquqlar himoyalangan.',
+          footer_privacy: 'Maxfiylik siyosati',
+          privacy_title: 'Maxfiylik siyosati',
+          privacy_body: 'Ushbu veb-sayt Coca-Cola brendi uchun yaratilgan rasmiy ko‘rinishdagi interaktiv taqdimot platformasidir. Foydalanuvchi tanlagan til (UZ/RU/EN) va mavzu (Dark/Light) sozlamalari faqat sizning brauzeringizdagi localStorage xotirasida saqlanadi. Aloqa formasi orqali kiritilgan ma’lumotlar tashqi serverlarga uzatilmaydi.'
+        },
+        ru: {
+          nav_home: 'Главная',
+          nav_products: 'Продукты',
+          nav_about: 'О нас',
+          nav_gallery: 'Галерея',
+          nav_news: 'Новости',
+          nav_contact: 'Контакты',
+          hero_badge: 'THE COCA-COLA COMPANY • С 1886 ГОДА',
+          hero_subtitle: 'Почувствуйте настоящий вкус Coca-Cola в каждом мгновении.',
+          hero_cta_products: 'Смотреть продукты',
+          hero_cta_about: 'О нас',
+          stat_countries: 'Стран мира',
+          stat_founded: 'Год основания',
+          stat_servings: 'Порций в день',
+          products_kicker: 'ПРЕМИУМ ПОРТФОЛИО',
+          products_title: 'Наши Продукты',
+          products_subtitle: 'Коллекция легендарных напитков, созданных для любого вкуса и настроения.',
+          search_placeholder: 'Поиск по названию продукта...',
+          cat_all: 'Все',
+          cat_cola: 'Coca-Cola',
+          cat_zero: 'Zero / Light',
+          cat_fruit: 'Фрукты и Цитрус',
+          cat_mixer: 'Schweppes',
+          btn_details: 'Подробнее',
+          no_products: 'По вашему запросу продукты не найдены.',
+          modal_volumes: 'Доступные объемы:',
+          modal_ingredients: 'Состав и информация:',
+          history_kicker: 'НАСЛЕДИЕ И ИСТОРИЯ',
+          history_title: 'История Coca-Cola',
+          history_subtitle: 'Путь от небольшой аптеки в Атланте в 1886 году до всемирного символа радости и культуры.',
+          gallery_kicker: 'КАМПАНИИ И ГАЛЕРЕЯ',
+          gallery_title: 'Реклама и Галерея',
+          gallery_zoom_hint: 'Нажмите, чтобы увеличить',
+          news_kicker: 'НОВОСТИ И СОБЫТИЯ',
+          news_title: 'Последние Новости',
+          news_subtitle: 'Новые продукты, глобальные музыкальные кампании и экологические инициативы.',
+          contact_kicker: 'СВЯЗАТЬСЯ С НАМИ',
+          contact_title: 'Контакты',
+          contact_subtitle: 'Есть вопросы, предложения о сотрудничестве или отзывы? Напишите нам.',
+          contact_demo_notice: 'Примечание: Эта контактная форма работает исключительно в демонстрационном режиме (frontend demo). Бэкенд-сервер не подключен, данные никуда не отправляются.',
+          form_name_label: 'Ваше имя',
+          form_name_ph: 'Введите ваше имя',
+          form_email_label: 'Email адрес',
+          form_email_ph: 'example@mail.com',
+          form_phone_label: 'Номер телефона',
+          form_phone_ph: '+998 90 123 45 67',
+          form_msg_label: 'Сообщение',
+          form_msg_ph: 'Напишите ваше сообщение здесь...',
+          form_submit: 'Отправить сообщение',
+          err_name: 'Пожалуйста, введите ваше имя.',
+          err_email_empty: 'Пожалуйста, введите ваш email.',
+          err_email_invalid: 'Пожалуйста, введите корректный email (например: name@domain.com).',
+          err_phone: 'Пожалуйста, введите номер телефона.',
+          err_msg: 'Пожалуйста, введите текст сообщения.',
+          form_success: 'Спасибо! Ваше сообщение успешно принято в демо-режиме.',
+          footer_desc: 'Освежать мир и создавать настоящую магию в каждом мгновении — с 1886 года.',
+          footer_links_title: 'Разделы',
+          footer_social_title: 'Социальные сети',
+          footer_copyright: '© 2026 The Coca-Cola Company. Все права защищены.',
+          footer_privacy: 'Политика конфиденциальности',
+          privacy_title: 'Политика конфиденциальности',
+          privacy_body: 'Данный веб-сайт является интерактивной бренд-презентацией Coca-Cola. Выбранный вами язык (UZ/RU/EN) и тема оформления (Dark/Light) сохраняются исключительно локально в localStorage вашего браузера. Данные из контактной формы не передаются на внешние серверы.'
+        },
+        en: {
+          nav_home: 'Home',
+          nav_products: 'Products',
+          nav_about: 'About Us',
+          nav_gallery: 'Gallery',
+          nav_news: 'News',
+          nav_contact: 'Contact',
+          hero_badge: 'THE COCA-COLA COMPANY • SINCE 1886',
+          hero_subtitle: 'Experience the authentic taste of Coca-Cola in every single moment.',
+          hero_cta_products: 'Explore Products',
+          hero_cta_about: 'Our Heritage',
+          stat_countries: 'Countries',
+          stat_founded: 'Year Founded',
+          stat_servings: 'Daily Servings',
+          products_kicker: 'PREMIUM PORTFOLIO',
+          products_title: 'Our Beverages',
+          products_subtitle: 'An iconic portfolio of refreshing beverages crafted for every taste and occasion.',
+          search_placeholder: 'Search beverages by name...',
+          cat_all: 'All',
+          cat_cola: 'Coca-Cola',
+          cat_zero: 'Zero / Light',
+          cat_fruit: 'Fruit & Citrus',
+          cat_mixer: 'Schweppes',
+          btn_details: 'Details',
+          no_products: 'No beverages matched your search criteria.',
+          modal_volumes: 'Available Sizes:',
+          modal_ingredients: 'Ingredients & Nutrition Info:',
+          history_kicker: 'HERITAGE & LEGACY',
+          history_title: 'The History of Coca-Cola',
+          history_subtitle: 'From a single soda fountain in Atlanta in 1886 to the world’s most recognized symbol of refreshment.',
+          gallery_kicker: 'CAMPAIGNS & GALLERY',
+          gallery_title: 'Advertising & Gallery',
+          gallery_zoom_hint: 'Click to enlarge',
+          news_kicker: 'NEWSROOM & EVENTS',
+          news_title: 'Latest News',
+          news_subtitle: 'Product innovations, global music campaigns, and sustainability milestones.',
+          contact_kicker: 'GET IN TOUCH',
+          contact_title: 'Contact Us',
+          contact_subtitle: 'Have questions, partnership inquiries, or feedback? Send us a message.',
+          contact_demo_notice: 'Notice: This contact form operates strictly as a front-end demo. No backend server is connected, and submitted inputs are not transmitted externally.',
+          form_name_label: 'Your Name',
+          form_name_ph: 'Enter your full name',
+          form_email_label: 'Email Address',
+          form_email_ph: 'example@mail.com',
+          form_phone_label: 'Phone Number',
+          form_phone_ph: '+1 (555) 234-5678',
+          form_msg_label: 'Message',
+          form_msg_ph: 'Write your message here...',
+          form_submit: 'Send Message',
+          err_name: 'Please enter your name.',
+          err_email_empty: 'Please enter your email address.',
+          err_email_invalid: 'Please enter a valid email address (e.g., name@domain.com).',
+          err_phone: 'Please enter your phone number.',
+          err_msg: 'Please write your message.',
+          form_success: 'Thank you! Your message has been received in demo mode.',
+          footer_desc: 'Refreshing the world and making a difference in every moment — since 1886.',
+          footer_links_title: 'Navigation',
+          footer_social_title: 'Social Media',
+          footer_copyright: '© 2026 The Coca-Cola Company. All rights reserved.',
+          footer_privacy: 'Privacy Policy',
+          privacy_title: 'Privacy Policy',
+          privacy_body: 'This website is an interactive brand showcase created for Coca-Cola. Your selected language (UZ/RU/EN) and theme mode (Dark/Light) are stored locally in your browser’s localStorage only. Contact form inputs are validated client-side for demonstration purposes and are never sent to external servers.'
+        }
+      };
+
+      /* ======================================================================
+         7. STATE MANAGEMENT (LOCALSTORAGE FOR LANG & THEME)
+         ====================================================================== */
+      let currentLang = localStorage.getItem('cc_lang') || 'uz';
+      if (!['uz', 'ru', 'en'].includes(currentLang)) currentLang = 'uz';
+
+      let currentTheme = localStorage.getItem('cc_theme') || 'dark';
+      let currentCategory = 'all';
+      let currentSearch = '';
+      let currentSlide = 0;
+
+      /* ======================================================================
+         8. THEME (DARK / LIGHT MODE) INITIALIZATION & TOGGLE
+         ====================================================================== */
+      function applyTheme(theme) {
+        currentTheme = theme;
+        localStorage.setItem('cc_theme', theme);
+        const htmlEl = document.documentElement;
+        if (theme === 'dark') {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ======================================================================
+         9. RENDER FUNCTIONS (HERO, PRODUCTS, HISTORY, GALLERY, NEWS)
+         ====================================================================== */
+      function renderHeroCan() {
+        const heroContainer = document.getElementById('heroCanRender');
+        heroContainer.innerHTML = createBeverageStudioSVG(PRODUCTS[0].visual);
+
+        // Create ambient rising carbonation bubbles
+        const bubblesBox = document.getElementById('heroBubbles');
+        bubblesBox.innerHTML = '';
+        for (let i = 0; i < 18; i++) {
+          const b = document.createElement('span');
+          const size = Math.floor(Math.random() * 10) + 5;
+          b.className = 'bubble';
+          b.style.width = `${size}px`;
+          b.style.height = `${size}px`;
+          b.style.left = `${Math.floor(Math.random() * 80) + 10}%`;
+          b.style.animationDuration = `${(Math.random() * 3.5 + 3).toFixed(1)}s`;
+          b.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+          bubblesBox.appendChild(b);
+        }
+      }
+
+      // 3D Mouse Parallax Tilt on Hero Stage
+      function initHero3DParallax() {
+        const stage = document.getElementById('heroStage');
+        const wrapper = document.getElementById('heroCanWrapper');
+
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = x * 28;
+          const rotateX = -y * 22;
+          wrapper.style.animation = 'none';
+          wrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          wrapper.style.transform = '';
+          wrapper.style.animation = 'floatCan 5.5s ease-in-out infinite';
+        });
+      }
+
+      // Render Filtered Products Grid
+      function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const emptyMsg = document.getElementById('noProductsMsg');
+        const t = TRANSLATIONS[currentLang];
+
+        const filtered = PRODUCTS.filter((item) => {
+          const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+          const localized = item[currentLang];
+          const q = currentSearch.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            localized.name.toLowerCase().includes(q) ||
+            localized.short.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyMsg.classList.remove('hidden');
+          return;
+        }
+
+        emptyMsg.classList.add('hidden');
+        grid.innerHTML = filtered
+          .map((item) => {
+            const loc = item[currentLang];
+            return `
+              <article class="coke-card-hover group rounded-3xl bg-zinc-50 dark:bg-coke-card border border-zinc-200/90 dark:border-zinc-800/90 p-6 flex flex-col justify-between">
+                <div>
+                  <!-- Volume Badge -->
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-coke-red/10 text-coke-red">
+                      ${item.volumes[1] || item.volumes[0]}
+                    </span>
+                    <span class="text-xs font-semibold text-zinc-400">
+                      ${item.volumes.length} ${currentLang === 'uz' ? 'hajm' : currentLang === 'ru' ? 'объема' : 'sizes'}
+                    </span>
+                  </div>
+
+                  <!-- Unique Studio Product Render -->
+                  <div class="w-40 mx-auto my-3 group-hover:scale-105 transition-transform duration-500">
+                    ${createBeverageStudioSVG(item.visual)}
+                  </div>
+
+                  <!-- Product Name & Short Description -->
+                  <h3 class="text-xl font-extrabold tracking-tight mt-2 group-hover:text-coke-red transition-colors">
+                    ${loc.name}
+                  </h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 line-clamp-2 leading-relaxed">
+                    ${loc.short}
+                  </p>
+                </div>
+
+                <!-- Details CTA Button -->
+                <div class="pt-5 mt-5 border-t border-zinc-200/70 dark:border-zinc-800/80 flex items-center justify-between">
+                  <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                    ${item.volumes[0]} – ${item.volumes[item.volumes.length - 1]}
+                  </span>
+                  <button
+                    type="button"
+                    data-product-id="${item.id}"
+                    class="open-product-btn btn-coke px-5 py-2.5 rounded-full bg-coke-red text-white text-xs font-bold tracking-wide"
+                  >
+                    ${t.btn_details}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Render History Timeline
+      function renderHistory() {
+        const container = document.getElementById('historyTimeline');
+        container.innerHTML = HISTORY_MILESTONES.map((m, idx) => {
+          const loc = m[currentLang];
+          const isEven = idx % 2 === 0;
+          return `
+            <div class="relative flex flex-col md:flex-row items-start md:items-center ${isEven ? 'md:flex-row-reverse' : ''} gap-6 reveal visible">
+              <!-- Timeline Dot -->
+              <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-coke-red ring-4 ring-white dark:ring-coke-dark shadow-lg z-10"></div>
+
+              <!-- Spacer for alternating desktop layout -->
+              <div class="hidden md:block md:w-1/2"></div>
+
+              <!-- Milestone Card -->
+              <div class="ml-14 md:ml-0 md:w-1/2 ${isEven ? 'md:pr-12' : 'md:pl-12'}">
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 shadow-lg hover:border-coke-red/60 transition-colors">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-2xl sm:text-3xl font-black text-coke-red">${m.year}</span>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                      ${m.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-xl font-extrabold mb-2">${loc.title}</h3>
+                  <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    ${loc.text}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Featured Campaign Slider & Lightbox Gallery Grid
+      function renderGallery() {
+        const track = document.getElementById('campaignSliderTrack');
+        const dots = document.getElementById('sliderDots');
+        const grid = document.getElementById('galleryGrid');
+        const t = TRANSLATIONS[currentLang];
+
+        const camp = CAMPAIGNS[currentSlide];
+        const loc = camp[currentLang];
+        const prod = PRODUCTS[camp.productIdx];
+
+        track.innerHTML = `
+          <div class="bg-gradient-to-br ${camp.accent} text-white p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[380px]">
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-extrabold tracking-widest uppercase">
+                ${loc.tag}
+              </span>
+              <h3 class="text-3xl sm:text-5xl font-black leading-tight">
+                ${loc.title}
+              </h3>
+              <p class="text-base sm:text-lg text-white/85 max-w-xl leading-relaxed">
+                ${loc.desc}
+              </p>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-48 sm:w-56 drop-shadow-[0_25px_35px_rgba(0,0,0,0.55)]">
+                ${createBeverageStudioSVG(prod.visual)}
+              </div>
+            </div>
+          </div>
+        `;
+
+        dots.innerHTML = CAMPAIGNS.map((_, i) => `
+          <button
+            type="button"
+            data-slide="${i}"
+            aria-label="Slide ${i + 1}"
+            class="slider-dot h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-coke-red' : 'w-2.5 bg-white/50 hover:bg-white'}"
+          ></button>
+        `).join('');
+
+        // 4 Gallery Showcase Items (click to enlarge in Lightbox modal)
+        const galleryItems = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[5], PRODUCTS[6]];
+        grid.innerHTML = galleryItems
+          .map((item) => {
+            const pLoc = item[currentLang];
+            return `
+              <button
+                type="button"
+                data-gallery-id="${item.id}"
+                class="gallery-zoom-btn group text-left rounded-3xl bg-zinc-50 dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 p-6 hover:border-coke-red transition-all relative overflow-hidden"
+              >
+                <div class="w-36 mx-auto my-2 group-hover:scale-110 transition-transform duration-500">
+                  ${createBeverageStudioSVG(item.visual)}
+                </div>
+                <div class="mt-4">
+                  <div class="font-extrabold text-base group-hover:text-coke-red transition-colors">${pLoc.name}</div>
+                  <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-coke-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"></path>
+                    </svg>
+                    <span>${t.gallery_zoom_hint}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      // Render News Cards
+      function renderNews() {
+        const grid = document.getElementById('newsGrid');
+        const t = TRANSLATIONS[currentLang];
+
+        grid.innerHTML = NEWS_ARTICLES.map((art) => {
+          const loc = art[currentLang];
+          const prod = PRODUCTS[art.productIdx];
+          return `
+            <article class="coke-card-hover rounded-3xl bg-white dark:bg-coke-card border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col justify-between">
+              <div>
+                <!-- Custom Visual Artwork Header -->
+                <div class="h-52 bg-gradient-to-br from-coke-red/15 via-zinc-900 to-black flex items-center justify-center p-4 relative">
+                  <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coke-red text-white text-[10px] font-extrabold tracking-widest uppercase">
+                    ${loc.category}
+                  </span>
+                  <div class="w-28">
+                    ${createBeverageStudioSVG(prod.visual)}
+                  </div>
+                </div>
+
+                <div class="p-6 space-y-3">
+                  <time class="text-xs font-bold text-zinc-400">${art.date}</time>
+                  <h3 class="text-xl font-extrabold leading-snug">${loc.title}</h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    ${loc.excerpt}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-6 pb-6">
+                <button
+                  type="button"
+                  data-news-id="${art.id}"
+                  class="open-news-btn inline-flex items-center gap-2 text-sm font-extrabold text-coke-red hover:underline"
+                >
+                  <span>${t.btn_details}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* ======================================================================
+         10. TRILINGUAL UI SYNCHRONIZATION
+         ====================================================================== */
+      function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('cc_lang', lang);
+        document.documentElement.lang = lang;
+
+        const dict = TRANSLATIONS[lang];
+
+        // Update all text elements with data-i18n
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Update all placeholders with data-i18n-placeholder
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        // Highlight active language pill
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('bg-coke-red', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('text-zinc-600', !isActive);
+          btn.classList.toggle('dark:text-zinc-300', !isActive);
+        });
+
+        // Re-render dynamic data-driven sections in new language
+        renderProducts();
+        renderHistory();
+        renderGallery();
+        renderNews();
+      }
+
+      /* ======================================================================
+         11. MODAL SYSTEM (PRODUCT DETAILS, LIGHTBOX, NEWS, PRIVACY POLICY)
+         ====================================================================== */
+      const modalEl = document.getElementById('universalModal');
+      const modalContentEl = document.getElementById('modalContent');
+
+      function openModal(html) {
+        modalContentEl.innerHTML = html;
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      function openProductDetailModal(productId) {
+        const item = PRODUCTS.find((p) => p.id === productId);
+        if (!item) return;
+        const loc = item[currentLang];
+        const t = TRANSLATIONS[currentLang];
+
+        openModal(`
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-2">
+            <div class="md:col-span-5 bg-zinc-100 dark:bg-zinc-900/90 rounded-3xl p-6 flex items-center justify-center">
+              <div class="w-48">
+                ${createBeverageStudioSVG(item.visual)}
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold uppercase tracking-wider">
+                COCA-COLA PORTFOLIO
+              </span>
+              <h2 id="modalTitle" class="text-2xl sm:text-4xl font-black tracking-tight">
+                ${loc.name}
+              </h2>
+              <p class="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
+                ${loc.desc}
+              </p>
+
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-2">
+                  ${t.modal_volumes}
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${item.volumes
+                    .map(
+                      (v) =>
+                        `<span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">${v}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-coke-red mb-1">
+                  ${t.modal_ingredients}
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  ${loc.ingredients}
+                </p>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      /* ======================================================================
+         12. EVENT DELEGATION & INTERACTIVE CONTROLS
+         ====================================================================== */
+      // Language Switcher Buttons
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Mobile Hamburger Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        hamburgerIcon.classList.toggle('hidden', !isOpen);
+        closeMenuIcon.classList.toggle('hidden', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.remove('hidden');
+          closeMenuIcon.classList.add('hidden');
+        });
+      });
+
+      // Product Search & Category Filter
+      document.getElementById('productSearch').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderProducts();
+      });
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-coke-red', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow-md', active);
+            b.classList.toggle('bg-zinc-100', !active);
+            b.classList.toggle('dark:bg-coke-card', !active);
+          });
+          renderProducts();
+        });
+      });
+
+      // Slider Prev / Next Controls
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + CAMPAIGNS.length) % CAMPAIGNS.length;
+        renderGallery();
+      });
+
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        currentSlide = (currentSlide + 1) % CAMPAIGNS.length;
+        renderGallery();
+      });
+
+      // Global Click Delegation for Dynamic Cards (Products, Gallery Lightbox, News, Dots)
+      document.addEventListener('click', (e) => {
+        const prodBtn = e.target.closest('.open-product-btn');
+        if (prodBtn) {
+          openProductDetailModal(prodBtn.getAttribute('data-product-id'));
+          return;
+        }
+
+        const galleryBtn = e.target.closest('.gallery-zoom-btn');
+        if (galleryBtn) {
+          const item = PRODUCTS.find((p) => p.id === galleryBtn.getAttribute('data-gallery-id'));
+          if (item) {
+            const loc = item[currentLang];
+            openModal(`
+              <div class="text-center space-y-5 pt-2">
+                <div class="w-60 sm:w-72 mx-auto">
+                  ${createBeverageStudioSVG(item.visual)}
+                </div>
+                <h2 id="modalTitle" class="text-2xl sm:text-3xl font-black">${loc.name}</h2>
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-lg mx-auto">${loc.desc}</p>
+              </div>
+            `);
+          }
+          return;
+        }
+
+        const newsBtn = e.target.closest('.open-news-btn');
+        if (newsBtn) {
+          const art = NEWS_ARTICLES.find((n) => n.id === newsBtn.getAttribute('data-news-id'));
+          if (art) {
+            const loc = art[currentLang];
+            const prod = PRODUCTS[art.productIdx];
+            openModal(`
+              <div class="space-y-5 pt-2">
+                <div class="flex items-center gap-3">
+                  <span class="px-3 py-1 rounded-full bg-coke-red text-white text-xs font-extrabold uppercase">${loc.category}</span>
+                  <span class="text-xs font-bold text-zinc-400">${art.date}</span>
+                </div>
+                <h2 id="modalTitle" class="text-2xl sm:text-3xl font-black leading-tight">${loc.title}</h2>
+                <div class="rounded-2xl bg-zinc-100 dark:bg-zinc-900 p-6 flex justify-center">
+                  <div class="w-36">${createBeverageStudioSVG(prod.visual)}</div>
+                </div>
+                <p class="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">${loc.body}</p>
+              </div>
+            `);
+          }
+          return;
+        }
+
+        const dotBtn = e.target.closest('.slider-dot');
+        if (dotBtn) {
+          currentSlide = Number(dotBtn.getAttribute('data-slide'));
+          renderGallery();
+        }
+      });
+
+      // Privacy Policy Modal Trigger
+      document.getElementById('openPrivacyBtn').addEventListener('click', () => {
+        const t = TRANSLATIONS[currentLang];
+        openModal(`
+          <div class="space-y-4 pt-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-coke-red/10 text-coke-red text-xs font-extrabold uppercase">LEGAL</span>
+            <h2 id="modalTitle" class="text-2xl sm:text-3xl font-black">${t.privacy_title}</h2>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">${t.privacy_body}</p>
+          </div>
+        `);
+      });
+
+      /* ======================================================================
+         13. CONTACT FORM VALIDATION (NON-EMPTY + EMAIL REGEX + DEMO FEEDBACK)
+         ====================================================================== */
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = TRANSLATIONS[currentLang];
+
+        const nameInput = document.getElementById('contactName');
+        const emailInput = document.getElementById('contactEmail');
+        const phoneInput = document.getElementById('contactPhone');
+        const msgInput = document.getElementById('contactMessage');
+
+        const errName = document.getElementById('errName');
+        const errEmail = document.getElementById('errEmail');
+        const errPhone = document.getElementById('errPhone');
+        const errMsg = document.getElementById('errMsg');
+        const feedback = document.getElementById('formFeedback');
+
+        // Reset previous errors
+        [errName, errEmail, errPhone, errMsg].forEach((el) => el.classList.add('hidden'));
+        feedback.classList.add('hidden');
+
+        let valid = true;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!nameInput.value.trim()) {
+          errName.textContent = t.err_name;
+          errName.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!emailInput.value.trim()) {
+          errEmail.textContent = t.err_email_empty;
+          errEmail.classList.remove('hidden');
+          valid = false;
+        } else if (!emailRegex.test(emailInput.value.trim())) {
+          errEmail.textContent = t.err_email_invalid;
+          errEmail.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!phoneInput.value.trim()) {
+          errPhone.textContent = t.err_phone;
+          errPhone.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!msgInput.value.trim()) {
+          errMsg.textContent = t.err_msg;
+          errMsg.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        // Valid demo submission
+        feedback.textContent = t.form_success;
+        feedback.classList.remove('hidden');
+        e.target.reset();
+      });
+
+      /* ======================================================================
+         14. SCROLL REVEAL OBSERVER & BOOTSTRAP
+         ====================================================================== */
+      function initScrollReveal() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      }
+
+      // Initialize Application on DOM Ready
+      applyTheme(currentTheme);
+      renderHeroCan();
+      initHero3DParallax();
+      setLanguage(currentLang);
+      initScrollReveal();
+    })();
+  </script>
+</body>
+</html>
